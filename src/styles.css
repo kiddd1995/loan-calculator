@@ -1,0 +1,612 @@
+:root {
+  font-family: Inter, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color: #142b3b;
+  background: #08121d;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --blue: #258eea;
+  --blue-dark: #136cbb;
+  --gold: #d5a642;
+  --gold-dark: #a8791e;
+  --ink: #142b3b;
+  --muted: #687f90;
+  --line: #d9e4eb;
+  --surface: #f7fafc;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; background: #08121d; scroll-behavior: smooth; }
+body { min-width: 320px; min-height: 100vh; margin: 0; overflow-x: hidden; }
+button, input { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+
+.app-shell {
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 23%, rgba(28, 96, 142, .22), transparent 28rem),
+    radial-gradient(circle at 88% 42%, rgba(156, 112, 31, .10), transparent 25rem),
+    linear-gradient(145deg, #08131f 0%, #0d2030 48%, #09151f 100%);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 390px;
+  padding: 72px 24px 112px;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(19, 92, 145, .42) 1px, transparent 1px),
+    linear-gradient(rgba(19, 92, 145, .3) 1px, transparent 1px),
+    radial-gradient(circle at 72% 20%, rgba(52, 149, 216, .24), transparent 25rem),
+    linear-gradient(120deg, #10283b, #173b55 58%, #112c41);
+  background-size: 46px 46px, 46px 46px, auto, auto;
+}
+
+.hero::before, .hero::after {
+  position: absolute;
+  border: 1px solid rgba(117, 190, 237, .16);
+  border-radius: 50%;
+  content: "";
+}
+.hero::before { width: 410px; height: 410px; right: -100px; top: -180px; box-shadow: 0 0 0 70px rgba(65, 143, 195, .04); }
+.hero::after { width: 220px; height: 220px; left: -110px; bottom: -120px; }
+
+.hero__inner { position: relative; z-index: 1; width: min(100%, 1160px); margin: 0 auto; }
+.hero__overline { margin: 0 0 14px; color: #82c7f4; font-size: .76rem; font-weight: 800; letter-spacing: .24em; }
+.hero h1 { display: flex; flex-direction: column; margin: 0; line-height: .96; }
+.hero h1 > span { font-size: clamp(4.2rem, 11vw, 7.6rem); font-weight: 900; letter-spacing: -.065em; }
+.hero h1 strong { margin-top: 18px; font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.05em; }
+.hero h1 strong span { color: transparent; background: linear-gradient(90deg, #72c2f5, #e0b85d); background-clip: text; -webkit-background-clip: text; }
+.hero__subtitle { margin: 28px 0 0; color: #c6dce9; font-size: clamp(1rem, 2vw, 1.2rem); letter-spacing: .02em; }
+
+.workspace { position: relative; z-index: 2; width: min(calc(100% - 48px), 1160px); margin: -58px auto 0; padding-bottom: 90px; }
+.selector-card, .section-card, .empty-state {
+  border: 1px solid rgba(208, 224, 233, .9);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #fff, #f2f7fa);
+  box-shadow: 0 22px 60px rgba(0, 9, 18, .25);
+}
+.selector-card { padding: 38px; }
+.selector-card__heading { margin-bottom: 26px; }
+.section-kicker { margin: 0 0 8px; color: #277db9; font-size: .72rem; font-weight: 800; letter-spacing: .18em; }
+.selector-card h2, .section-card h2 { margin: 0; color: var(--ink); letter-spacing: -.025em; }
+.selector-card h2 { font-size: clamp(1.65rem, 4vw, 2.2rem); }
+.selector-card__heading > p:last-child, .section-card__header p { margin: 10px 0 0; color: var(--muted); line-height: 1.65; }
+
+.loan-type-selector { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.loan-type-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+  min-height: 96px;
+  padding: 18px 20px;
+  overflow: hidden;
+  border: 1px solid #d8e3e9;
+  border-radius: 16px;
+  color: #284454;
+  background: #edf3f6;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 170ms ease, border-color 170ms ease, background-color 170ms ease, box-shadow 170ms ease;
+}
+.loan-type-option:hover { transform: translateY(-2px); border-color: #a9c0ce; }
+.loan-type-option:focus-visible, input:focus-visible, .button:focus-visible { outline: 3px solid rgba(37, 142, 234, .32); outline-offset: 2px; }
+.loan-type-option__icon { display: grid; width: 52px; height: 52px; place-items: center; border-radius: 50%; background: #dbe8ee; font-weight: 900; }
+.loan-type-option strong, .loan-type-option small { display: block; }
+.loan-type-option strong { font-size: 1.15rem; }
+.loan-type-option small { margin-top: 6px; color: #718592; }
+.loan-type-option__check { display: grid; width: 26px; height: 26px; place-items: center; border: 1px solid #c4d3dc; border-radius: 50%; color: transparent; }
+.loan-type-option--personal-loan.is-selected { border-color: #58adf1; background: #e7f4fd; box-shadow: inset 0 0 0 1px #58adf1, 0 10px 28px rgba(34, 134, 214, .13); }
+.loan-type-option--personal-loan.is-selected .loan-type-option__icon, .loan-type-option--personal-loan.is-selected .loan-type-option__check { color: white; border-color: var(--blue); background: var(--blue); }
+.loan-type-option--mortgage.is-selected { border-color: #d7af58; background: #fbf5e8; box-shadow: inset 0 0 0 1px #d7af58, 0 10px 28px rgba(176, 128, 31, .13); }
+.loan-type-option--mortgage.is-selected .loan-type-option__icon, .loan-type-option--mortgage.is-selected .loan-type-option__check { color: white; border-color: var(--gold); background: var(--gold); }
+
+.mode-content { scroll-margin-top: 24px; animation: reveal .38s ease both; }
+@keyframes reveal { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
+.empty-state { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 126px; margin-top: 22px; padding: 26px; color: #9cb4c3; border-color: rgba(111, 146, 169, .28); background: rgba(20, 45, 62, .7); box-shadow: none; text-align: center; }
+.empty-state__mark { display: grid; flex: 0 0 auto; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(124, 182, 219, .35); border-radius: 50%; color: #72b7e4; }
+.empty-state p { margin: 0; line-height: 1.7; }
+
+.loan-form { padding-top: 44px; }
+.mode-heading { margin: 0 0 26px; padding: 0 4px; color: white; }
+.mode-heading > span { color: #5fb6f1; font-size: .72rem; font-weight: 800; letter-spacing: .18em; }
+.loan-form--mortgage .mode-heading > span { color: #e0b85d; }
+.mode-heading h2 { margin: 8px 0 0; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.04em; }
+.mode-heading p { margin: 10px 0 0; color: #9db3c1; line-height: 1.65; }
+.section-card { margin-top: 20px; padding: 34px; box-shadow: 0 18px 48px rgba(0, 9, 18, .2); }
+.section-card__header { display: flex; gap: 15px; align-items: flex-start; padding-bottom: 25px; border-bottom: 1px solid var(--line); }
+.section-card__index { display: grid; flex: 0 0 auto; width: 38px; height: 38px; place-items: center; border-radius: 11px; color: white; background: var(--blue); font-size: .8rem; font-weight: 800; }
+.section-card--mortgage .section-card__index { background: var(--gold-dark); }
+.section-card__header h2 { font-size: 1.35rem; }
+.section-card__header p { font-size: .9rem; }
+.section-card__body { padding-top: 26px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+.form-field { display: flex; min-width: 0; flex-direction: column; gap: 9px; }
+.form-field__label { color: #314b5b; font-size: .91rem; font-weight: 750; }
+.input-wrap { position: relative; display: block; }
+.input-wrap input { width: 100%; height: 52px; padding: 0 60px 0 15px; border: 1px solid #cfdae1; border-radius: 13px; color: #172d3b; background: #f7f9fa; transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease; }
+.input-wrap input:hover { border-color: #abc0cd; }
+.input-wrap input:focus { border-color: var(--blue); outline: none; background: white; box-shadow: 0 0 0 3px rgba(37, 142, 234, .13); }
+.input-unit { position: absolute; right: 15px; top: 50%; color: #748894; font-size: .88rem; transform: translateY(-50%); pointer-events: none; }
+.form-field small { color: #8294a0; font-size: .78rem; }
+.form-field__error { color: #b44141 !important; font-weight: 700; }
+.form-field.has-error input { border-color: #d56b6b; background: #fff8f8; }
+
+.term-field { min-width: 0; margin: 0; padding: 0; border: 0; }
+.term-field legend { margin-bottom: 9px; padding: 0; color: #314b5b; font-size: .91rem; font-weight: 750; }
+.term-selector { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.term-selector button { height: 52px; padding: 0 8px; border: 1px solid #cfdae1; border-radius: 12px; color: #5d7483; background: #f7f9fa; font-weight: 800; cursor: pointer; transition: border-color 150ms ease, background 150ms ease, color 150ms ease, box-shadow 150ms ease; }
+.term-selector button:hover { border-color: #8ebddd; }
+.term-selector button:focus-visible { outline: 3px solid rgba(37, 142, 234, .28); outline-offset: 2px; }
+.term-selector button.is-selected { border-color: var(--blue); color: white; background: var(--blue); box-shadow: 0 7px 18px rgba(37, 142, 234, .2); }
+.term-field > small { display: block; margin-top: 9px; color: #8294a0; font-size: .78rem; }
+.term-field.has-error .term-selector { padding: 3px; border: 1px solid #d56b6b; border-radius: 14px; background: #fff8f8; }
+
+.results-section { overflow: hidden; }
+.section-card--personal.results-section { background: linear-gradient(145deg, #fff, #edf7fd); }
+.section-card--mortgage.results-section { background: linear-gradient(145deg, #fff, #faf5e9); }
+.results-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.result-item { min-height: 132px; padding: 22px; border: 1px solid #d7e4ec; border-radius: 15px; background: rgba(255,255,255,.76); }
+.result-item span { display: block; color: #607888; font-size: .88rem; line-height: 1.45; }
+.result-item strong { display: block; margin-top: 17px; color: var(--blue-dark); font-size: 2rem; line-height: 1; }
+.result-item small { display: block; margin-top: 12px; color: #8497a2; font-size: .75rem; line-height: 1.45; }
+.section-card--mortgage .result-item strong { color: var(--gold-dark); }
+.result-item--highlight { border-color: #aad6f2; background: #f2faff; }
+.section-card--mortgage .result-item--highlight { border-color: #e1cb97; background: #fffbf2; }
+.results-note { margin-top: 16px; color: #80919b; font-size: .8rem; text-align: right; }
+
+.payment-result { max-width: 760px; margin: 0 auto; }
+.payment-result--split { display: grid; max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.payment-result__item { position: relative; min-height: 190px; padding: 30px; overflow: hidden; border: 1px solid #9fd2f2; border-radius: 18px; background: linear-gradient(145deg, #f8fdff, #e6f5fe); box-shadow: 0 14px 34px rgba(32, 122, 183, .1); }
+.payment-result__item::after { position: absolute; right: -40px; bottom: -60px; width: 150px; height: 150px; border: 1px solid rgba(37, 142, 234, .12); border-radius: 50%; content: ""; }
+.payment-result__item > span { display: block; color: #42677f; font-size: .92rem; font-weight: 750; }
+.payment-result__item strong { position: relative; z-index: 1; display: block; margin-top: 20px; color: var(--blue-dark); font-size: clamp(2.25rem, 5vw, 3.5rem); letter-spacing: -.045em; line-height: 1; }
+.payment-result__item small { display: block; margin-top: 16px; color: #7790a0; }
+.grace-result-note { margin: 16px 0 0; padding: 14px 18px; border-radius: 12px; color: #41667d; background: #eaf5fb; font-size: .86rem; line-height: 1.65; text-align: center; }
+
+.schedule-section { margin-top: 30px; padding-top: 28px; border-top: 1px solid var(--line); }
+.schedule-content { margin-top: 24px; animation: scheduleReveal .28s ease both; }
+@keyframes scheduleReveal { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+.schedule-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.schedule-heading p { margin: 0 0 5px; color: var(--blue-dark); font-size: .68rem; font-weight: 800; letter-spacing: .16em; }
+.schedule-heading h3 { margin: 0; font-size: 1.18rem; }
+.schedule-heading > span { color: #6d8290; font-size: .82rem; }
+.schedule-scroll { max-width: 100%; overflow-x: auto; border: 1px solid #d6e2e9; border-radius: 14px; background: white; }
+.schedule-scroll:focus-visible { outline: 3px solid rgba(37, 142, 234, .25); outline-offset: 2px; }
+.schedule-scroll table { width: 100%; min-width: 850px; border-collapse: collapse; }
+.schedule-scroll th, .schedule-scroll td { padding: 14px 16px; border-bottom: 1px solid #e5edf1; white-space: nowrap; text-align: right; }
+.schedule-scroll th { color: #5a7180; background: #edf5fa; font-size: .78rem; font-weight: 800; }
+.schedule-scroll td { color: #334f60; font-size: .84rem; }
+.schedule-scroll th:first-child, .schedule-scroll td:first-child { position: sticky; left: 0; z-index: 1; text-align: center; background: #f5f9fb; }
+.schedule-scroll tbody tr:last-child td { border-bottom: 0; }
+.schedule-toggle { display: block; min-height: 46px; margin: 0 auto; padding: 10px 20px; border: 1px solid #acd0e7; border-radius: 12px; color: #176fae; background: #eff8fd; font-weight: 800; cursor: pointer; }
+.schedule-summary { margin-top: 20px; padding: 22px; border: 1px solid #c8deeb; border-radius: 16px; background: linear-gradient(145deg, #f4fafd, #e9f4fa); }
+.schedule-summary h4 { margin: 0 0 16px; color: #1b4f70; font-size: 1rem; }
+.schedule-summary__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.schedule-summary__grid > div { min-width: 0; padding: 14px; border: 1px solid rgba(173, 204, 222, .75); border-radius: 12px; background: rgba(255,255,255,.7); }
+.schedule-summary__grid span, .schedule-summary__grid strong { display: block; }
+.schedule-summary__grid span { color: #6c8290; font-size: .76rem; }
+.schedule-summary__grid strong { margin-top: 9px; color: #235b7d; font-size: clamp(.85rem, 1.4vw, 1.05rem); white-space: nowrap; }
+.schedule-summary__grid .is-highlighted { border-color: #74bce9; background: #e5f5fe; }
+.schedule-summary__grid .is-highlighted strong { color: #086bb0; }
+.calculation-notice { margin-top: 24px; padding: 18px 20px; border-left: 3px solid #6cb4e4; border-radius: 8px 13px 13px 8px; color: #607887; background: #edf5f9; font-size: .84rem; line-height: 1.75; }
+
+.form-actions { margin-top: 24px; padding: 26px; border: 1px solid rgba(142, 176, 197, .25); border-radius: 20px; background: rgba(15, 38, 54, .75); }
+.form-actions__buttons { display: flex; justify-content: flex-end; gap: 12px; }
+.button { min-width: 150px; min-height: 52px; padding: 12px 22px; border-radius: 13px; font-weight: 800; cursor: pointer; }
+.button--primary { border: 1px solid var(--blue); color: white; background: var(--blue); box-shadow: 0 9px 22px rgba(37, 142, 234, .2); }
+.form-actions--mortgage .button--primary { border-color: var(--gold); color: #172531; background: #e2b451; box-shadow: 0 9px 22px rgba(203, 151, 45, .17); }
+.button--secondary { border: 1px solid #61798a; color: #d8e4eb; background: transparent; }
+.form-actions__message { min-height: 20px; margin: 12px 0 0; color: #9dc4dc; font-size: .88rem; text-align: right; }
+.form-actions--mortgage .form-actions__message { color: #ddc386; }
+
+.property-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(360px, 1.1fr); gap: 28px; align-items: stretch; }
+.property-fields { display: flex; flex-direction: column; gap: 24px; }
+.loan-form--mortgage .input-wrap input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(213, 166, 66, .16); }
+.mortgage-suggestion { padding: 24px; border: 1px solid #e2cf9f; border-radius: 18px; background: linear-gradient(145deg, #fffdf8, #f8f0dc); }
+.mortgage-suggestion__kicker { margin: 0 0 5px; color: #9c7221; font-size: .68rem; font-weight: 850; letter-spacing: .15em; }
+.mortgage-suggestion h3 { margin: 0 0 18px; color: #3c3a31; }
+.mortgage-suggestion__list { display: grid; gap: 10px; }
+.mortgage-suggestion__list > div { padding: 14px; border: 1px solid rgba(206, 180, 118, .5); border-radius: 12px; background: rgba(255,255,255,.7); }
+.mortgage-suggestion__list span, .mortgage-suggestion__list strong, .mortgage-suggestion__list small { display: block; }
+.mortgage-suggestion__list span { color: #77694d; font-size: .78rem; }
+.mortgage-suggestion__list strong { margin-top: 6px; color: #936917; font-size: 1.28rem; }
+.mortgage-suggestion__list small { margin-top: 5px; color: #938a77; font-size: .68rem; line-height: 1.4; }
+.mortgage-suggestion__warning { margin: 14px 0 0; padding: 12px; border-radius: 10px; color: #925b18; background: #fff0d4; font-size: .78rem; line-height: 1.55; }
+.mortgage-suggestion__disclaimer { margin: 14px 0 0; color: #847b68; font-size: .72rem; line-height: 1.6; }
+
+.mortgage-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.mortgage-plan-card { position: relative; min-width: 0; padding: 24px; border: 1px solid #ddcfaa; border-radius: 18px; background: #fffdf8; }
+.mortgage-plan-card--revolving { border-color: #dfc77f; background: linear-gradient(150deg, #fffdf7, #fbf2d9); }
+.mortgage-plan-card__header { display: flex; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid #eadfca; }
+.mortgage-plan-card__header > span { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 10px; color: white; background: var(--gold-dark); font-size: .75rem; font-weight: 850; }
+.mortgage-plan-card--revolving .mortgage-plan-card__header > span { background: #cf9424; }
+.mortgage-plan-card__header p { margin: 0 0 3px; color: #a47b2e; font-size: .64rem; font-weight: 850; letter-spacing: .15em; }
+.mortgage-plan-card__header h3 { margin: 0; font-size: 1.2rem; }
+.apply-suggestion { margin: 14px 0 0 auto; display: block; padding: 7px 10px; border: 1px solid #dfc990; border-radius: 9px; color: #8b641c; background: #fffaf0; font-size: .72rem; font-weight: 750; cursor: pointer; }
+.mortgage-plan-card__fields { display: grid; gap: 22px; margin-top: 20px; }
+.mortgage-choice { min-width: 0; margin: 0; padding: 0; border: 0; }
+.mortgage-choice legend { margin-bottom: 9px; padding: 0; color: #314b5b; font-size: .91rem; font-weight: 750; }
+.mortgage-choice__options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.mortgage-choice__options--six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mortgage-choice__options button { min-height: 46px; padding: 6px; border: 1px solid #d8cfb7; border-radius: 10px; color: #75684e; background: #faf8f2; font-weight: 800; cursor: pointer; }
+.mortgage-choice__options button.is-selected { border-color: var(--gold-dark); color: white; background: var(--gold-dark); box-shadow: 0 6px 15px rgba(168, 121, 30, .18); }
+.mortgage-choice__options button:focus-visible, .apply-suggestion:focus-visible, .mortgage-details__toggle:focus-visible { outline: 3px solid rgba(213, 166, 66, .3); outline-offset: 2px; }
+.mortgage-choice > small { display: block; margin-top: 9px; color: #897e6a; font-size: .72rem; line-height: 1.5; }
+.mortgage-choice.has-error .mortgage-choice__options { padding: 3px; border: 1px solid #d56b6b; border-radius: 12px; }
+.compact-input { display: block; margin-top: 12px; }
+.compact-input > span:first-child { display: block; margin-bottom: 7px; color: #4b5e68; font-size: .8rem; font-weight: 700; }
+.compact-input > span:last-child { position: relative; display: block; }
+.compact-input input { width: 100%; height: 48px; padding: 0 50px 0 14px; border: 1px solid #d7d3c8; border-radius: 11px; background: white; }
+.compact-input b { position: absolute; right: 14px; top: 50%; color: #857b65; font-size: .8rem; transform: translateY(-50%); }
+.revolving-note { padding: 14px; border-radius: 11px; color: #756b56; background: rgba(232, 211, 159, .25); font-size: .76rem; line-height: 1.6; }
+
+.mortgage-results { background: linear-gradient(145deg, #fff, #fbf5e7); }
+.mortgage-result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.mortgage-result-card { min-width: 0; padding: 22px; border: 1px solid #e1d1a8; border-radius: 16px; background: rgba(255,255,255,.75); }
+.mortgage-result-card--revolving { border-color: #e6c77d; background: #fffaf0; }
+.mortgage-result-card--total { border-color: #c99b39; background: linear-gradient(145deg, #fffaf0, #f5e4b8); box-shadow: 0 12px 28px rgba(160, 112, 22, .1); }
+.mortgage-result-card h3 { min-height: 40px; margin: 0 0 15px; color: #66583d; font-size: .9rem; }
+.mortgage-result-line + .mortgage-result-line { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(198, 169, 105, .35); }
+.mortgage-result-line span, .mortgage-result-line strong { display: block; }
+.mortgage-result-line span { color: #8b8069; font-size: .72rem; }
+.mortgage-result-line strong { margin-top: 7px; color: #976a13; font-size: clamp(1.35rem, 2.5vw, 1.85rem); white-space: nowrap; }
+.mortgage-result-card--total strong { color: #704a00; font-size: clamp(1.55rem, 3vw, 2.05rem); }
+.mortgage-result-card small { display: block; margin-top: 12px; color: #8a806d; font-size: .7rem; line-height: 1.5; }
+
+.mortgage-details { margin-top: 24px; padding: 26px; border: 1px solid rgba(181, 151, 84, .28); border-radius: 20px; background: rgba(25, 44, 55, .78); }
+.mortgage-details__toggle { display: block; min-height: 46px; margin: 0 auto; padding: 10px 20px; border: 1px solid #b89b5b; border-radius: 12px; color: #e1c783; background: rgba(85, 66, 27, .35); font-weight: 800; cursor: pointer; }
+.mortgage-details__content { margin-top: 24px; padding: 26px; border-radius: 16px; background: #f9f7f1; animation: scheduleReveal .28s ease both; }
+.loan-form--mortgage .schedule-heading p { color: #9a6f1a; }
+.mortgage-summary-card, .revolving-summary, .planning-summary { margin-top: 20px; padding: 22px; border: 1px solid #dfd2b1; border-radius: 15px; background: #fffdf8; }
+.mortgage-summary-card h4, .revolving-summary h3, .planning-summary h3 { margin: 0 0 16px; color: #6d5525; }
+.mortgage-summary-card > div, .revolving-summary > div, .planning-summary > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.mortgage-summary-card > div > div, .revolving-summary > div > div, .planning-summary > div > div { min-width: 0; padding: 13px; border-radius: 11px; background: #f7f1e3; }
+.mortgage-summary-card span, .mortgage-summary-card strong, .revolving-summary span, .revolving-summary strong, .planning-summary span, .planning-summary strong { display: block; }
+.mortgage-summary-card span, .revolving-summary span, .planning-summary span { color: #857a63; font-size: .72rem; }
+.mortgage-summary-card strong, .revolving-summary strong, .planning-summary strong { margin-top: 7px; color: #76520d; font-size: .92rem; white-space: nowrap; }
+.revolving-summary > div { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.planning-summary > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.revolving-summary p { margin: 16px 0 0; color: #847963; font-size: .76rem; line-height: 1.6; }
+.mortgage-disclaimer { margin-top: 22px; padding: 20px 22px; border-left: 3px solid var(--gold); border-radius: 8px 14px 14px 8px; color: #b4c1c9; background: rgba(26, 48, 63, .72); font-size: .8rem; line-height: 1.7; }
+.mortgage-disclaimer p { margin: 0; }
+.mortgage-disclaimer p + p { margin-top: 8px; }
+
+footer { padding: 30px 24px 40px; border-top: 1px solid rgba(122, 155, 176, .13); color: #728c9c; text-align: center; }
+footer p { margin: 0; color: #9db2bf; font-weight: 800; }
+footer span { display: block; margin-top: 8px; font-size: .8rem; }
+
+@media (max-width: 900px) {
+  .mortgage-plans, .mortgage-result-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .hero { min-height: 340px; padding: 56px 20px 98px; }
+  .workspace { width: min(calc(100% - 28px), 1160px); margin-top: -48px; padding-bottom: 64px; }
+  .selector-card, .section-card { border-radius: 19px; }
+  .selector-card { padding: 25px 20px; }
+  .loan-type-selector { gap: 10px; }
+  .loan-type-option { grid-template-columns: auto 1fr; min-height: 90px; padding: 14px; gap: 11px; }
+  .loan-type-option__icon { width: 42px; height: 42px; }
+  .loan-type-option__check { display: none; }
+  .loan-type-option small { display: none; }
+  .loan-type-option strong { font-size: 1rem; }
+  .loan-form { padding-top: 34px; }
+  .section-card { padding: 25px 20px; }
+  .form-grid, .results-grid { grid-template-columns: 1fr; }
+  .term-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .payment-result--split { grid-template-columns: 1fr; }
+  .payment-result__item { min-height: 170px; padding: 24px 20px; }
+  .schedule-summary__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .schedule-summary__grid .is-highlighted { grid-column: 1 / -1; }
+  .form-actions__buttons { flex-direction: column; }
+  .button { width: 100%; min-height: 54px; }
+  .form-actions__message { text-align: center; }
+  .property-layout, .mortgage-plans, .mortgage-result-grid { grid-template-columns: 1fr; }
+  .property-layout { gap: 22px; }
+  .mortgage-choice__options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mortgage-choice__options--six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mortgage-details { padding: 16px; }
+  .mortgage-details__content { padding: 18px 14px; }
+  .mortgage-summary-card > div, .revolving-summary > div, .planning-summary > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 390px) {
+  .loan-type-selector { grid-template-columns: 1fr; }
+  .loan-type-option small { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Light workspace theme aligned with the Mobile Office visual language. */
+:root {
+  --page: #f5f5f7;
+  --page-top: #fbfbfd;
+  --card: rgba(255, 255, 255, .9);
+  --card-solid: #ffffff;
+  --ink: #1d1d1f;
+  --muted: #6e7781;
+  --line: #e2e7ec;
+  --blue: #1475d1;
+  --blue-dark: #075da8;
+  --blue-soft: #edf6ff;
+  --warm: #b77a18;
+  --warm-soft: #fff8e9;
+  --shadow-card: 0 18px 55px rgba(29, 29, 31, .08);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+}
+
+html { background: var(--page); }
+body { color: var(--ink); background: var(--page); }
+.app-shell {
+  background:
+    radial-gradient(circle at 0 0, rgba(0, 113, 227, .1), transparent 32rem),
+    linear-gradient(var(--page-top), var(--page) 42%, var(--page));
+}
+.hero {
+  min-height: 0;
+  padding: 30px 24px 54px;
+  color: var(--ink);
+  background: transparent;
+}
+.hero::before, .hero::after { display: none; }
+.hero__inner { width: min(100%, 1160px); }
+.back-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 1px solid rgba(216, 224, 232, .9);
+  border-radius: 999px;
+  color: #52606d;
+  background: rgba(255,255,255,.78);
+  box-shadow: 0 2px 10px rgba(29,29,31,.04);
+  font-size: .84rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.back-link:hover { color: var(--blue-dark); border-color: #bdd4e8; background: white; }
+.back-link:focus-visible { outline: 3px solid rgba(20,117,209,.22); outline-offset: 2px; }
+.hero__title-row { display: flex; align-items: center; gap: 20px; margin-top: 36px; }
+.hero__tool-icon { display: grid; width: 68px; height: 68px; flex: 0 0 auto; grid-template-columns: repeat(2, 1fr); gap: 5px; padding: 15px; border: 1px solid #d9e6f0; border-radius: 20px; background: rgba(255,255,255,.82); box-shadow: 0 12px 35px rgba(29,29,31,.07); }
+.hero__tool-icon i { border-radius: 4px; background: #dfeaf3; }
+.hero__tool-icon i:first-child { grid-column: 1 / -1; background: var(--blue); }
+.hero__overline { margin: 0 0 6px; color: #72808d; font-size: .68rem; letter-spacing: .16em; }
+.hero h1 { display: block; margin: 0; color: var(--ink); font-size: clamp(2.15rem, 5vw, 3.45rem); font-weight: 650; letter-spacing: -.045em; line-height: 1.08; }
+.hero__subtitle { margin: 10px 0 0; color: #6d7883; font-size: clamp(.95rem, 2vw, 1.1rem); }
+.workspace { width: min(calc(100% - 48px), 1160px); margin: 0 auto; padding-bottom: 78px; }
+
+.selector-card, .section-card {
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(14px);
+}
+.selector-card { padding: 30px; }
+.section-kicker { color: var(--blue); }
+.selector-card h2, .section-card h2 { color: var(--ink); }
+.selector-card__heading > p:last-child, .section-card__header p { color: var(--muted); }
+.loan-type-option { border-color: #e0e6eb; border-radius: 18px; color: #33404b; background: #f3f6f8; box-shadow: none; }
+.loan-type-option__icon { color: #567083; background: #e3ebf1; }
+.loan-type-option small { color: #75818c; }
+.loan-type-option--personal-loan.is-selected, .loan-type-option--mortgage.is-selected { border-color: #79afe0; background: var(--blue-soft); box-shadow: inset 0 0 0 1px #79afe0, 0 10px 25px rgba(20,117,209,.09); }
+.loan-type-option--personal-loan.is-selected .loan-type-option__icon, .loan-type-option--personal-loan.is-selected .loan-type-option__check, .loan-type-option--mortgage.is-selected .loan-type-option__icon, .loan-type-option--mortgage.is-selected .loan-type-option__check { color: white; border-color: var(--blue); background: var(--blue); }
+.loan-type-option--mortgage .loan-type-option__icon { box-shadow: inset 0 -3px 0 #d29b3d; }
+.empty-state { color: #74818b; border-color: #dfe6eb; background: rgba(255,255,255,.65); box-shadow: 0 14px 38px rgba(29,29,31,.05); }
+
+.mode-heading { color: var(--ink); }
+.mode-heading > span, .loan-form--mortgage .mode-heading > span { color: var(--blue); }
+.mode-heading p { color: var(--muted); }
+.section-card { box-shadow: 0 12px 38px rgba(29,29,31,.065); }
+.section-card__header { border-color: var(--line); }
+.section-card__index, .section-card--mortgage .section-card__index { background: #60788b; }
+.input-wrap input { border-color: #d9e1e7; background: #fbfcfd; }
+.input-wrap input:hover { border-color: #b7c8d4; }
+.input-wrap input:focus, .loan-form--mortgage .input-wrap input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(20,117,209,.12); }
+.term-selector button, .mortgage-choice__options button { border-color: #dbe3e9; color: #566673; background: #f7f9fa; }
+.term-selector button.is-selected, .mortgage-choice__options button.is-selected { border-color: var(--blue); color: white; background: var(--blue); box-shadow: 0 6px 15px rgba(20,117,209,.15); }
+
+.payment-result__item { border-color: #c9e0f2; background: linear-gradient(145deg, #fff, #edf6ff); box-shadow: 0 12px 30px rgba(20,117,209,.07); }
+.payment-result__item strong { color: var(--blue-dark); }
+.schedule-toggle, .mortgage-details__toggle { border-color: #bbd3e7; color: var(--blue-dark); background: #f3f8fc; }
+.schedule-summary { border-color: #d4e2ec; background: #f4f8fb; }
+.schedule-summary__grid .is-highlighted { border-color: #8bbbe2; background: #eaf5fd; }
+.calculation-notice { border-left-color: var(--blue); background: #f1f6f9; }
+
+.form-actions, .mortgage-details { border-color: #dfe6eb; background: rgba(255,255,255,.72); box-shadow: 0 10px 32px rgba(29,29,31,.05); }
+.button--primary, .form-actions--mortgage .button--primary { border-color: var(--blue); color: white; background: var(--blue); box-shadow: 0 8px 18px rgba(20,117,209,.16); }
+.button--primary:hover, .form-actions--mortgage .button--primary:hover { border-color: var(--blue-dark); background: var(--blue-dark); }
+.button--secondary { border-color: #c6d2db; color: #526674; background: white; }
+.button--secondary:hover { border-color: #98adbc; background: #f5f8fa; }
+
+.mortgage-suggestion { border-color: #dbe4ea; background: #f5f8fa; }
+.mortgage-suggestion__kicker { color: var(--blue); }
+.mortgage-suggestion h3 { color: var(--ink); }
+.mortgage-suggestion__list > div { border-color: #e0e7ec; background: white; }
+.mortgage-suggestion__list span, .mortgage-suggestion__list small { color: #77838d; }
+.mortgage-suggestion__list strong { color: var(--blue-dark); }
+.mortgage-suggestion__warning { color: #8c5a12; background: var(--warm-soft); }
+.mortgage-plan-card, .mortgage-plan-card--revolving { border-color: #dfe6eb; background: #fbfcfd; }
+.mortgage-plan-card--revolving { border-top: 3px solid #d4a24b; }
+.mortgage-plan-card__header { border-color: #e3e9ed; }
+.mortgage-plan-card__header > span, .mortgage-plan-card--revolving .mortgage-plan-card__header > span { background: #60788b; }
+.mortgage-plan-card__header p { color: #758491; }
+.apply-suggestion { border-color: #c8d8e4; color: var(--blue-dark); background: white; }
+.revolving-note { color: #667782; background: #eef3f6; }
+.mortgage-results, .section-card--mortgage.results-section { background: var(--card); }
+.mortgage-result-card, .mortgage-result-card--revolving { border-color: #dae4eb; background: #f8fafb; }
+.mortgage-result-card--revolving { border-top: 3px solid #d4a24b; }
+.mortgage-result-card--total { border-color: #9fc4e1; background: var(--blue-soft); box-shadow: 0 10px 24px rgba(20,117,209,.08); }
+.mortgage-result-card h3 { color: #536573; }
+.mortgage-result-line strong, .mortgage-result-card--total strong { color: var(--blue-dark); }
+.mortgage-details__content { background: white; }
+.loan-form--mortgage .schedule-heading p { color: var(--blue); }
+.mortgage-summary-card, .revolving-summary, .planning-summary { border-color: #dfe6eb; background: #f8fafb; }
+.mortgage-summary-card h4, .revolving-summary h3, .planning-summary h3 { color: var(--ink); }
+.mortgage-summary-card > div > div, .revolving-summary > div > div, .planning-summary > div > div { background: white; }
+.mortgage-summary-card strong, .revolving-summary strong, .planning-summary strong { color: var(--blue-dark); }
+.mortgage-disclaimer { border-left-color: var(--blue); color: #61717c; background: rgba(255,255,255,.72); }
+
+footer { border-top-color: #e1e6ea; color: #7b8791; background: rgba(255,255,255,.55); }
+footer p { color: #56636e; }
+
+@media (max-width: 760px) {
+  .hero { padding: 20px 18px 38px; }
+  .hero__title-row { align-items: flex-start; gap: 14px; margin-top: 26px; }
+  .hero__tool-icon { width: 54px; height: 54px; padding: 12px; border-radius: 16px; }
+  .hero h1 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+  .hero__subtitle { line-height: 1.55; }
+  .workspace { width: min(calc(100% - 28px), 1160px); margin: 0 auto; }
+  .selector-card, .section-card { border-radius: 22px; }
+  .form-actions, .mortgage-details { background: rgba(255,255,255,.84); }
+}
+
+/* Refined visual details: section beacons, blue action hierarchy, layered surfaces. */
+:root {
+  --page-blue-top: #eef4ff;
+  --page-blue-mid: #f8faff;
+  --page-blue-bottom: #eaf2ff;
+  --violet-blue: #5667d8;
+  --action-blue: #2563eb;
+}
+
+.app-shell {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(96, 165, 250, .16), transparent 32%),
+    radial-gradient(circle at 85% 5%, rgba(129, 140, 248, .12), transparent 28%),
+    linear-gradient(180deg, var(--page-blue-top) 0%, var(--page-blue-mid) 45%, var(--page-blue-bottom) 100%);
+}
+
+.selector-card, .section-card {
+  border: 1px solid rgba(148, 163, 184, .22);
+  background: linear-gradient(180deg, #fff 0%, #f7faff 100%);
+  box-shadow: 0 12px 30px rgba(37, 99, 235, .08);
+}
+.section-card h2, .selector-card h2 { color: #173b62; }
+.selector-card__heading { display: flex; align-items: center; gap: 15px; }
+.selector-card__heading > div { min-width: 0; }
+.selector-card__heading > div > p { margin: 10px 0 0; color: var(--muted); line-height: 1.65; }
+
+.section-dot {
+  position: relative;
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 1px solid rgba(59, 130, 246, .15);
+  border-radius: 50%;
+  background: rgba(96, 165, 250, .1);
+  box-shadow: 0 0 0 5px rgba(96, 165, 250, .045);
+}
+.section-dot::before {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: rgba(96, 165, 250, .28);
+  box-shadow: 0 0 11px rgba(37, 99, 235, .3);
+  content: "";
+}
+.section-dot::after {
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  background: #2585f4;
+  box-shadow: 0 0 8px rgba(37, 133, 244, .65);
+  content: "";
+}
+.mortgage-plan-card__header > .section-dot {
+  width: 34px;
+  height: 34px;
+  flex-basis: 34px;
+  border: 1px solid rgba(59, 130, 246, .15);
+  border-radius: 50%;
+  background: rgba(96, 165, 250, .1);
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, .04);
+}
+.schedule-title-row { display: flex; align-items: center; gap: 13px; }
+.schedule-title-row .section-dot { width: 32px; height: 32px; flex-basis: 32px; }
+.schedule-title-row .section-dot::before { inset: 6px; }
+.schedule-title-row .section-dot::after { inset: 10px; }
+
+.input-wrap input, .compact-input input {
+  border-color: #cfdae7;
+  background: linear-gradient(180deg, #fff 0%, #f3f7fc 100%);
+}
+.input-wrap input:focus, .loan-form--mortgage .input-wrap input:focus, .compact-input input:focus {
+  border-color: #3b82f6;
+  outline: none;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, .13), 0 6px 16px rgba(37, 99, 235, .07);
+}
+.input-unit { color: #536c84; font-weight: 700; }
+
+.form-actions { padding: 24px; }
+.form-actions__buttons { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.form-actions .button--primary, .form-actions--mortgage .button--primary {
+  width: 100%;
+  min-height: 68px;
+  border: 0;
+  border-radius: 22px;
+  color: #fff;
+  background: linear-gradient(90deg, #536bdc 0%, #445fd9 38%, #2563eb 100%);
+  box-shadow: 0 14px 30px rgba(37, 99, 235, .24);
+  font-size: clamp(1.28rem, 2.3vw, 1.5rem);
+  font-weight: 850;
+  letter-spacing: .02em;
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+.form-actions .button--primary:hover, .form-actions--mortgage .button--primary:hover {
+  background: linear-gradient(90deg, #5a73e5 0%, #4d69e4 38%, #2e6ef3 100%);
+  box-shadow: 0 17px 35px rgba(37, 99, 235, .29);
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+.form-actions .button--primary:active, .form-actions--mortgage .button--primary:active {
+  box-shadow: 0 8px 17px rgba(37, 99, 235, .2);
+  transform: translateY(1px);
+}
+.form-actions .button--primary:focus-visible, .form-actions--mortgage .button--primary:focus-visible {
+  outline: 4px solid rgba(37, 99, 235, .24);
+  outline-offset: 3px;
+}
+.form-actions .button--secondary {
+  width: auto;
+  min-width: 180px;
+  min-height: 48px;
+  justify-self: end;
+  border-color: #bdcbda;
+  border-radius: 15px;
+  color: #274b70;
+  background: linear-gradient(180deg, #fff, #f1f6fb);
+  font-size: .95rem;
+}
+
+.payment-result__item, .mortgage-result-card, .mortgage-result-card--revolving {
+  background: linear-gradient(180deg, #fff 0%, #f2f7ff 100%);
+}
+.payment-result__item strong, .mortgage-result-line strong { color: #176dcc; }
+.mortgage-result-card--total {
+  border-color: rgba(59,130,246,.36);
+  background: linear-gradient(145deg, #f3f8ff, #e6f0ff);
+}
+.mortgage-result-card--total strong { color: #155bc2; }
+
+@media (max-width: 760px) {
+  .section-dot { width: 30px; height: 30px; flex-basis: 30px; }
+  .section-dot::before { inset: 6px; }
+  .section-dot::after { inset: 9px; }
+  .selector-card__heading, .section-card__header { gap: 12px; align-items: center; }
+  .schedule-title-row .section-dot { width: 28px; height: 28px; flex-basis: 28px; }
+  .form-actions .button--primary, .form-actions--mortgage .button--primary { min-height: 60px; border-radius: 18px; font-size: 1.2rem; white-space: nowrap; }
+  .form-actions .button--secondary { width: 100%; min-height: 50px; justify-self: stretch; }
+}
